@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Донат</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <!-- Модальное окно пользовательского соглашения -->
+      <div
+        class="agreement-overlay"
+        id="agreementOverlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="agreementTitle"
+      >
+        <div class="agreement-modal">
+          <div class="agreement-icon" aria-hidden="true">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+          </div>
+          <h2 class="agreement-title" id="agreementTitle">
+            Пользовательское соглашение
+          </h2>
+          <div class="agreement-body">
+            <p>
+              Добро пожаловать! Перед использованием сервиса донатов,
+              пожалуйста, ознакомьтесь с условиями:
+            </p>
+            <ul>
+              <li>
+                Вы соглашаетесь с
+                <a
+                  href="/documents/terms.html"
+                  target="_parent"
+                  rel="noopener noreferrer"
+                  >Условиями оказания услуг</a
+                >
+                и
+                <a
+                  href="/documents/offer.html"
+                  target="_parent"
+                  rel="noopener noreferrer"
+                  >Правилами оферты</a
+                >.
+              </li>
+              <li>Донаты являются добровольными и не подлежат возврату.</li>
+              <li>
+                Запрещено отправлять оскорбительные, незаконные или
+                спам-сообщения.
+              </li>
+              <li>
+                Минимальная сумма доната — 10 ₽. Валюта — только российские
+                рубли.
+              </li>
+              <li>
+                Администрация оставляет за собой право модерировать контент.
+              </li>
+            </ul>
+          </div>
+          <div class="agreement-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="agreementDecline"
+            >
+              Отклонить
+            </button>
+            <button type="button" class="btn btn-primary" id="agreementAccept">
+              Принимаю
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Основной контент -->
+      <main class="content" id="mainContent" aria-hidden="true">
+        <!-- Шапка профиля -->
+        <header class="profile-header animate-item" data-delay="0">
+          <div class="profile-row">
+            <img
+              class="avatar"
+              id="streamerAvatar"
+              src=""
+              alt="Аватар стримера"
+              width="48"
+              height="48"
+            />
+            <span class="status-badge is-online" id="statusBadge">
+              <span class="status-dot"></span>
+              ONLINE
+            </span>
+          </div>
+          <h1 class="streamer-name" id="streamerName"></h1>
+        </header>
+
+        <!-- Карточка доната -->
+        <section
+          class="donation-card animate-item"
+          data-delay="1"
+          aria-label="Форма доната"
+        >
+          <form class="donation-form" id="donationForm" novalidate>
+            <!-- Имя и анонимность -->
+            <div class="form-row">
+              <div class="input-group input-group--name">
+                <svg
+                  class="input-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <input
+                  type="text"
+                  id="donorName"
+                  class="input"
+                  placeholder="Ваше имя"
+                  maxlength="50"
+                  autocomplete="name"
+                />
+              </div>
+              <label class="toggle toggle--right" for="anonymousToggle">
+                <input
+                  type="checkbox"
+                  id="anonymousToggle"
+                  class="toggle-input"
+                />
+                <span class="toggle-track">
+                  <span class="toggle-thumb"></span>
+                </span>
+                <span class="toggle-label">Отправить анонимно</span>
+              </label>
+            </div>
+
+            <!-- Сумма -->
+            <div class="amount-section">
+              <div class="amount-input-wrapper">
+                <input
+                  type="number"
+                  id="amountInput"
+                  class="amount-input"
+                  min="10"
+                  step="1"
+                  value="10"
+                  inputmode="numeric"
+                  aria-label="Сумма доната в рублях"
+                />
+                <span class="currency-label" aria-hidden="true">₽</span>
+              </div>
+              <div class="amount-meta">
+                <div
+                  class="presets"
+                  role="group"
+                  aria-label="Быстрый выбор суммы"
+                >
+                  <button type="button" class="preset-btn" data-amount="10">
+                    10 ₽
+                  </button>
+                  <button type="button" class="preset-btn" data-amount="20">
+                    20 ₽
+                  </button>
+                  <button type="button" class="preset-btn" data-amount="50">
+                    50 ₽
+                  </button>
+                  <button type="button" class="preset-btn" data-amount="100">
+                    100 ₽
+                  </button>
+                </div>
+                <span class="min-amount-hint">Минимальная сумма: 10 ₽</span>
+              </div>
+            </div>
+
+            <!-- Сообщение -->
+            <div class="message-section">
+              <textarea
+                id="messageInput"
+                class="message-input"
+                placeholder="Ваше сообщение..."
+                maxlength="200"
+                rows="4"
+              ></textarea>
+              <span class="char-count" id="charCount">0 / 200</span>
+            </div>
+
+            <!-- Подтверждение добровольного платежа -->
+            <label class="voluntary-check" for="voluntaryConfirm">
+              <input
+                type="checkbox"
+                id="voluntaryConfirm"
+                class="voluntary-check-input"
+                required
+              />
+              <span class="voluntary-check-box" aria-hidden="true">
+                <svg
+                  class="voluntary-check-icon"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span class="voluntary-check-text">
+                Подтверждаю, что совершаю платеж добровольно и без принуждения
+              </span>
+            </label>
+
+            <!-- Отправка -->
+            <div class="submit-section">
+              <button type="submit" class="btn-submit" id="submitBtn" disabled>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <polyline points="20 12 20 22 4 22 4 12" />
+                  <rect x="2" y="7" width="20" height="5" />
+                  <line x1="12" y1="22" x2="12" y2="7" />
+                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                </svg>
+                ОТПРАВИТЬ
+              </button>
+              <p class="legal-text">
+                Нажимая на кнопку «Отправить», Вы принимаете
+                <a
+                  href="/documents/terms.html"
+                  target="_parent"
+                  rel="noopener noreferrer"
+                  >Условия оказания услуг</a
+                >
+                и
+                <a
+                  href="/documents/offer.html"
+                  target="_parent"
+                  rel="noopener noreferrer"
+                  >Правила оферты</a
+                >.
+              </p>
+            </div>
+          </form>
+
+          <footer class="card-footer">
+            <span class="language">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path
+                  d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                />
+              </svg>
+              Русский
+            </span>
+          </footer>
+        </section>
+
+        <!-- Подвал страницы -->
+        <footer class="page-footer animate-item" data-delay="2">
+          <p class="copyright">
+            <span class="copyright-line"
+              >© 2026 TOO «Netgain solutions» БИН 251140035039</span
+            >
+            <span class="copyright-line"
+              >Казахстан, Мангистауская область, город Актау, Микрорайон 14,
+              здание 61, почтовый&nbsp;индекс&nbsp;130000</span
+            >
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
